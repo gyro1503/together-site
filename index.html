@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOGETHER: видеосвязь для пары и для друзей</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:#0b0612;color:#fff;font:16px/1.5 system-ui,"Segoe UI",sans-serif}
+  main{display:flex;min-height:100vh}
+  section{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:64px 24px 40px;text-align:center;transition:flex .35s}
+  section:hover{flex:1.25}
+  .love{background:radial-gradient(circle at 50% 0,#4a1a8a,#0b0612 75%)}
+  .bro{background:linear-gradient(#12062b,#4a1670 55%,#c2307f 82%,#ff8a5c);border-left:2px solid #37f3ff}
+  .icon{font-size:64px;line-height:1}
+  h2{margin:0;font-size:clamp(26px,4vw,46px);text-shadow:0 0 18px #c77dff}
+  .bro h2{font-style:italic;font-weight:900;text-shadow:0 0 18px #ff2fa0}
+  p{margin:0;max-width:440px}
+  ul{margin:0;padding:0;list-style:none;opacity:.9}
+  img{width:min(100%,460px);height:auto;border-radius:14px;border:1px solid #c77dff;box-shadow:0 0 30px #7b2cbf99}
+  .bro img{border-color:#37f3ff;box-shadow:0 0 30px #ff2fa099}
+  a.get{display:inline-block;padding:16px 34px;border-radius:40px;font-size:20px;font-weight:800;color:#fff;text-decoration:none;background:linear-gradient(90deg,#7b2cbf,#c04dff);box-shadow:0 0 24px #9d4edd;transition:transform .2s}
+  .bro a.get{background:linear-gradient(90deg,#ff2fa0,#0fb8d4);box-shadow:0 0 24px #ff2fa0}
+  a.get:hover,a.get:focus-visible{transform:scale(1.06);outline:2px solid #fff}
+  small{opacity:.85;max-width:440px;text-shadow:0 1px 4px #000}
+  nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:4px;border-radius:30px;background:#000a;z-index:2}
+  nav button{border:0;border-radius:20px;padding:6px 14px;background:none;color:#fff;font:inherit;cursor:pointer}
+  nav button[aria-pressed=true]{background:#fff;color:#12062b;font-weight:700}
+  @media(max-width:760px){main{flex-direction:column}section{min-height:100vh}.bro{border-left:0;border-top:2px solid #37f3ff}}
+</style>
+</head>
+<body>
+<nav aria-label="Language"><button data-lang="ru">RU</button><button data-lang="uk">UA</button><button data-lang="en">EN</button></nav>
+<main>
+  <section class="love">
+    <div class="icon">💜</div>
+    <h2>TOGETHER</h2>
+    <p data-t="loveText"></p>
+    <img src="love.jpg" alt="TOGETHER" width="900" height="620">
+    <ul data-t="loveList"></ul>
+    <a class="get" href="TOGETHER-Setup.exe" download data-t="get"></a>
+    <small data-t="note"></small>
+  </section>
+  <section class="bro">
+    <div class="icon">🎮</div>
+    <h2>TogetherForBro</h2>
+    <p data-t="broText"></p>
+    <img src="bro.jpg" alt="TogetherForBro" width="900" height="620">
+    <ul data-t="broList"></ul>
+    <a class="get" href="TogetherForBro-Setup.exe" download data-t="get"></a>
+    <small data-t="note"></small>
+  </section>
+</main>
+<script>
+const T = {
+  ru: { title: 'TOGETHER: видеосвязь для пары и для друзей', get: 'Скачать для Windows',
+    loveText: 'Для парочек: видеть друг друга, пока играешь или просто скучаешь.',
+    loveList: ['📷 Видео поверх игры и чат', '🖥️ Показ экрана со звуком', '💜 «Наше время» и общая доска'],
+    broText: 'Для пацанов: катка с другом, лица и экран рядом.',
+    broList: ['📷 Видео поверх игры и чат', '🖥️ Показ экрана со звуком', '🕹️ Неон 80-х и стикеры для геймеров'],
+    note: 'Windows 10/11, 64 бита. При установке скачается ещё больше 100 МБ. Приложение без цифровой подписи, поэтому Windows может его остановить: «Подробнее» → «Выполнить в любом случае». Само приложение пока на русском.' },
+  uk: { title: 'TOGETHER: відеозв’язок для пари та для друзів', get: 'Завантажити для Windows',
+    loveText: 'Для пар: бачити одне одного, поки граєш або просто сумуєш.',
+    loveList: ['📷 Відео поверх гри та чат', '🖥️ Показ екрана зі звуком', '💜 «Наш час» і спільна дошка'],
+    broText: 'Для пацанів: катка з другом, обличчя та екран поруч.',
+    broList: ['📷 Відео поверх гри та чат', '🖥️ Показ екрана зі звуком', '🕹️ Неон 80-х і стікери для геймерів'],
+    note: 'Windows 10/11, 64 біти. Під час встановлення завантажиться ще понад 100 МБ. Застосунок без цифрового підпису, тому Windows може його зупинити: «Докладніше» → «Усе одно запустити». Сам застосунок поки російською.' },
+  en: { title: 'TOGETHER: video calls for couples and friends', get: 'Download for Windows',
+    loveText: 'For couples: see each other while you game or just miss each other.',
+    loveList: ['📷 Video over your game, plus chat', '🖥️ Screen sharing with sound', '💜 “Our time” and a shared board'],
+    broText: 'For bros: your friend’s face and screen next to your game.',
+    broList: ['📷 Video over your game, plus chat', '🖥️ Screen sharing with sound', '🕹️ 80s neon and gamer stickers'],
+    note: 'Windows 10/11, 64-bit. Setup downloads another 100+ MB. The app is not code-signed, so Windows may block it: “More info” → “Run anyway”. The app itself is in Russian for now.' }
+};
+function setLang(l) {
+  if (!T[l]) l = 'en';
+  document.documentElement.lang = l; document.title = T[l].title;
+  for (const e of document.querySelectorAll('[data-t]')) {
+    const v = T[l][e.dataset.t];
+    if (Array.isArray(v)) e.replaceChildren(...v.map(x => { const li = document.createElement('li'); li.textContent = x; return li; }));
+    else e.textContent = v;
+  }
+  for (const b of document.querySelectorAll('nav button')) b.setAttribute('aria-pressed', b.dataset.lang === l);
+  try { localStorage.setItem('lang', l); } catch (e) {}
+}
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => setLang(b.dataset.lang));
+let lang = null; try { lang = localStorage.getItem('lang'); } catch (e) {}
+setLang(lang || navigator.language.slice(0, 2));
+</script>
+</body>
+</html>
